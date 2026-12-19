@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "draci_lektvar",
+	"version": "${version}",
+	"name": "Dračí lektvar",
+	"description": "Dragon Potion – a Minecraft mod made by Vincik.",
+	"authors": [
+		"Vincik"
+	],
+	"contact": {
+		"sources": "https://github.com/jholmic/Vincik-Minecraft_mod_Draci_lektvar"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/draci_lektvar/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"cz.vincik.dracilektvar.DraciLektvar"
+		],
+		"client": [
+			"cz.vincik.dracilektvar.client.DraciLektvarClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
