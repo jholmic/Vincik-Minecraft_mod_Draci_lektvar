@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "draci_lektvar:fire_dragon_egg"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

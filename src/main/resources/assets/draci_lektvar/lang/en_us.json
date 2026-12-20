@@ -1,0 +1,9 @@
+{
+  "entity.draci_lektvar.fire_dragon": "Fire Dragon",
+  "entity.draci_lektvar.green_fireball": "Green Fireball",
+  "entity.draci_lektvar.fire_dragon_egg": "Fire Dragon Egg",
+  "item.draci_lektvar.fire_dragon_egg": "Fire Dragon Egg",
+  "item.draci_lektvar.fire_dragon_spawn_egg": "Fire Dragon Spawn Egg",
+  "message.draci_lektvar.fire_dragon.growth": "Fire Dragon growth: %s %%",
+  "message.draci_lektvar.fire_dragon.too_small": "The dragon is too small for a saddle (needs %s %% growth)"
+}

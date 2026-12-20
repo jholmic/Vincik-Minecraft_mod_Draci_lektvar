@@ -8,6 +8,11 @@ A Minecraft mod made by Vincik.
 | Mod loader | Fabric (loader 0.20.1, Fabric API 0.170.0) |
 | Java | JDK 25 (Eclipse Temurin) |
 
+## What's in the mod
+
+- **Fire Dragon**: a green-fire dragon. Fight a wild one, or hatch a baby from a Fire Dragon Egg,
+  feed it meat until it's grown, then saddle it and fly. See [docs/FIRE_DRAGON.md](docs/FIRE_DRAGON.md).
+
 ## How to play the mod while working on it
 
 Open a terminal in this folder and run:

@@ -1,5 +1,7 @@
 package cz.vincik.dracilektvar;
 
+import cz.vincik.dracilektvar.entity.ModEntities;
+import cz.vincik.dracilektvar.item.ModItems;
 import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.resources.Identifier;
@@ -20,6 +22,9 @@ public class DraciLektvar implements ModInitializer {
 		// This code runs as soon as Minecraft is in a mod-load-ready state.
 		// However, some things (like resources) may still be uninitialized.
 		// Proceed with mild caution.
+
+		ModEntities.init();
+		ModItems.init();
 
 		LOGGER.info("Dračí lektvar je načtený! (Dragon Potion mod loaded)");
 	}
