@@ -1,0 +1,1 @@
+{"type":"minecraft:brewing","input":{"item":"minecraft:potion","potion_contents":{"potions":"minecraft:water"}},"reagent":{"item":"minecraft:spider_eye"},"output":{"id":"draci_lektvar:spider_potion"}}

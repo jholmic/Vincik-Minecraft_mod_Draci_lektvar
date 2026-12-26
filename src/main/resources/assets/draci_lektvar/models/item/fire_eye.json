@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "draci_lektvar:item/fire_eye"
+                 },
+    "parent":  "minecraft:item/generated"
+}

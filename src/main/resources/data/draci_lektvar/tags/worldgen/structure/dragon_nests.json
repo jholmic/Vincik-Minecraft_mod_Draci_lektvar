@@ -1,0 +1,8 @@
+{
+    "replace":  false,
+    "values":  [
+                   "draci_lektvar:dragon_nest_desert",
+                   "draci_lektvar:dragon_nest_forest",
+                   "draci_lektvar:dragon_nest_meadow"
+               ]
+}

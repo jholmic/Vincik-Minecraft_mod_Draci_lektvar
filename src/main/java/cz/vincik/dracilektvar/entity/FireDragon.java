@@ -8,6 +8,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
@@ -18,6 +19,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -37,6 +39,7 @@ import net.minecraft.world.entity.boss.enderdragon.DragonFlightHistory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import cz.vincik.dracilektvar.item.ModItems;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.ValueInput;
@@ -58,6 +61,7 @@ public class FireDragon extends TamableAnimal {
 	public static final float GROWTH_PER_MEAT = 0.025F; // 40 pieces of meat = fully grown
 	public static final float RIDE_GROWTH = 0.5F;      // can be saddled and ridden from half size
 	public static final float FIRE_GROWTH = 0.5F;      // spits fire from half size
+	public static final double RIDING_SPEED_BLOCKS_PER_SECOND = 75.0;
 
 	private static final EntityDataAccessor<Float> DATA_GROWTH = SynchedEntityData.defineId(FireDragon.class, EntityDataSerializers.FLOAT);
 	private static final EntityDataAccessor<Boolean> DATA_SADDLED = SynchedEntityData.defineId(FireDragon.class, EntityDataSerializers.BOOLEAN);
@@ -66,6 +70,7 @@ public class FireDragon extends TamableAnimal {
 	public final DragonFlightHistory flightHistory = new DragonFlightHistory();
 	public float flapTime;
 	public float oFlapTime;
+	private int riderFireCooldown;
 
 	public FireDragon(final EntityType<? extends FireDragon> type, final Level level) {
 		super(type, level);
@@ -77,7 +82,7 @@ public class FireDragon extends TamableAnimal {
 		return Animal.createAnimalAttributes()
 			.add(Attributes.MAX_HEALTH, MAX_HEALTH)
 			.add(Attributes.ATTACK_DAMAGE, BITE_DAMAGE)
-			.add(Attributes.FLYING_SPEED, 0.6)
+			.add(Attributes.FLYING_SPEED, RIDING_SPEED_BLOCKS_PER_SECOND / 20.0)
 			.add(Attributes.MOVEMENT_SPEED, 0.3)
 			.add(Attributes.FOLLOW_RANGE, 48.0)
 			.add(Attributes.KNOCKBACK_RESISTANCE, 0.8)
@@ -96,7 +101,16 @@ public class FireDragon extends TamableAnimal {
 	protected void registerGoals() {
 		this.goalSelector.addGoal(1, new SitWhenOrderedToGoal(this));
 		this.goalSelector.addGoal(2, new DragonAttackGoal(this));
-		this.goalSelector.addGoal(3, new FollowOwnerGoal(this, 1.0, 12.0F, 4.0F));
+		this.goalSelector.addGoal(3, new FollowOwnerGoal(this, 1.0, 12.0F, 4.0F) {
+			@Override
+			public boolean canUse() {
+				return !FireDragon.this.isVehicle() && super.canUse();
+			}
+			@Override
+			public boolean canContinueToUse() {
+				return !FireDragon.this.isVehicle() && super.canContinueToUse();
+			}
+		});
 		this.goalSelector.addGoal(5, new DragonWanderGoal(this));
 		this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 16.0F));
 
@@ -157,6 +171,7 @@ public class FireDragon extends TamableAnimal {
 	@Override
 	public InteractionResult mobInteract(final Player player, final InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
+		this.restoreLocalOwner(player);
 		if (!this.isTame() || !this.isOwnedBy(player)) {
 			return InteractionResult.PASS;   // wild dragons can't be tamed by hand
 		}
@@ -209,11 +224,27 @@ public class FireDragon extends TamableAnimal {
 		return InteractionResult.PASS;
 	}
 
+	// Older development launches used a different random player name each time.
+	// Only the owner of the local single-player world can recover an offline-owned dragon.
+	private void restoreLocalOwner(Player player) {
+		if (this.isTame() && !this.isOwnedBy(player) && this.getOwner() == null
+			&& player instanceof ServerPlayer serverPlayer
+			&& serverPlayer.level().getServer().isSingleplayer()
+			&& serverPlayer.level().getServer().isSingleplayerOwner(serverPlayer.nameAndId())) {
+			this.setOwner(player);
+		}
+	}
+
 	// ================= riding (flies where the rider looks, like the Happy Ghast) =================
 
 	@Override
 	public @Nullable LivingEntity getControllingPassenger() {
 		return this.isSaddled() && this.getFirstPassenger() instanceof Player player ? player : super.getControllingPassenger();
+	}
+
+	@Override
+	public boolean isFlyingVehicle() {
+		return true;
 	}
 
 	@Override
@@ -247,8 +278,12 @@ public class FireDragon extends TamableAnimal {
 	@Override
 	public void travel(final Vec3 input) {
 		if (this.isVehicle() && this.getControllingPassenger() instanceof Player) {
-			float speed = (float) this.getAttributeValue(Attributes.FLYING_SPEED) * 0.5F;
-			this.travelFlying(input, speed, speed);
+			// Input is relative to the rider; one full-speed tick covers 75 / 20 blocks.
+			Vec3 movement = input.lengthSqr() > 1.0 ? input.normalize() : input;
+			movement = movement.yRot(-this.getYRot() * Mth.DEG_TO_RAD)
+				.scale(RIDING_SPEED_BLOCKS_PER_SECOND / 20.0);
+			this.setDeltaMovement(movement);
+			this.move(MoverType.SELF, movement);
 		} else {
 			super.travel(input);
 		}
@@ -258,10 +293,18 @@ public class FireDragon extends TamableAnimal {
 
 	@Override
 	public void aiStep() {
+		if (this.getFirstPassenger() instanceof Player rider) {
+			this.restoreLocalOwner(rider);
+		}
 		super.aiStep();
+		if (this.riderFireCooldown > 0) {
+			this.riderFireCooldown--;
+		}
 		// sitting dragons land; flying ones hover
 		if (this.isOrderedToSit() && !this.isVehicle()) {
 			this.setNoGravity(false);
+		} else {
+			this.setNoGravity(true);
 		}
 		// wing flapping like the Ender Dragon (faster when slow, slower when gliding)
 		this.oFlapTime = this.flapTime;
@@ -281,6 +324,7 @@ public class FireDragon extends TamableAnimal {
 	@Override
 	protected void dropCustomDeathLoot(final ServerLevel level, final DamageSource source, final boolean killedByPlayer) {
 		super.dropCustomDeathLoot(level, source, killedByPlayer);
+		if (killedByPlayer && !this.isTame()) this.spawnAtLocation(level, ModItems.FIRE_DRAGON_EGG);
 		if (this.isSaddled()) {
 			this.spawnAtLocation(level, Items.SADDLE);
 		}
@@ -290,6 +334,31 @@ public class FireDragon extends TamableAnimal {
 	void shootFireballAt(final LivingEntity target) {
 		Vec3 mouth = this.position().add(0.0, this.getBbHeight() * 0.6, 0.0);
 		Vec3 direction = target.position().subtract(mouth);
+		this.shootFireball(mouth, direction);
+	}
+
+	public void shootForRider(final Player rider) {
+		if (this.level().isClientSide() || this.getControllingPassenger() != rider
+			|| this.getGrowth() < FIRE_GROWTH || this.riderFireCooldown > 0) {
+			return;
+		}
+		Vec3 direction = rider.getLookAngle();
+		Vec3 muzzle = this.getRiderViewPoint(1.0F).add(direction.scale(0.6));
+		GreenFireball fireball = new GreenFireball(this.level(), this, direction);
+		fireball.setPos(muzzle);
+		this.level().addFreshEntity(fireball);
+		this.playSound(SoundEvents.ENDER_DRAGON_SHOOT, 4.0F * this.getScale(), 1.0F);
+		this.riderFireCooldown = 20;
+	}
+
+	/** Shared position for the rider's first-person view and fireball muzzle. */
+	public Vec3 getRiderViewPoint(float partialTick) {
+		float yaw = this.getYRot(partialTick) * Mth.DEG_TO_RAD;
+		double forward = this.getBbWidth() * 1.1;
+		return this.getPosition(partialTick).add(-Mth.sin(yaw) * forward, this.getBbHeight() * 0.8, Mth.cos(yaw) * forward);
+	}
+
+	private void shootFireball(final Vec3 mouth, final Vec3 direction) {
 		GreenFireball fireball = new GreenFireball(this.level(), this, direction);
 		fireball.setPos(mouth.add(direction.normalize().scale(this.getBbWidth() * 0.6)));
 		this.level().addFreshEntity(fireball);
@@ -412,7 +481,7 @@ public class FireDragon extends TamableAnimal {
 
 		@Override
 		public boolean canContinueToUse() {
-			return this.timeLeft > 0 && !this.dragon.isOrderedToSit() && this.dragon.getTarget() == null;
+			return this.timeLeft > 0 && !this.dragon.isOrderedToSit() && !this.dragon.isVehicle() && this.dragon.getTarget() == null;
 		}
 
 		@Override

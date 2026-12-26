@@ -1,0 +1,16 @@
+{
+    "key":  {
+                "L":  "minecraft:lava_bucket",
+                "M":  "minecraft:magma_block",
+                "E":  "minecraft:ender_eye"
+            },
+    "pattern":  [
+                    "MLM",
+                    "LEL",
+                    "MLM"
+                ],
+    "result":  {
+                   "id":  "draci_lektvar:fire_eye"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

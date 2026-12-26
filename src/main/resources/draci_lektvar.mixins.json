@@ -1,0 +1,23 @@
+{
+    "required":  true,
+    "package":  "cz.vincik.dracilektvar.mixin",
+    "compatibilityLevel":  "JAVA_25",
+    "mixins":  [
+                   "ChickenDimensionsMixin",
+                   "ChickenAvatarSizeMixin",
+                   "WitherSkullMixin",
+                   "FireEyeSurvivalMixin"
+               ],
+    "client":  [
+                   "ChickenPlayerRendererMixin",
+                   "ChickenHandMixin",
+                   "SmallPlayerRendererMixin",
+                   "DragonCameraMixin",
+                   "WitherAttackMixin",
+                   "WardenAttackMixin",
+                   "TransformationFlightMixin"
+               ],
+    "injectors":  {
+                      "defaultRequire":  1
+                  }
+}

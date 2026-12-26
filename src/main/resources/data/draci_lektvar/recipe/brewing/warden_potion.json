@@ -1,0 +1,2 @@
+{"type":"minecraft:brewing","input":{"item":"minecraft:potion","potion_contents":{"potions":"minecraft:water"}},"reagent":{"item":"minecraft:silence_armor_trim_smithing_template"},"output":{"id":"draci_lektvar:warden_potion"}}
+

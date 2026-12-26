@@ -9,9 +9,18 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** All entities (mobs and flying things) added by the mod. */
 public final class ModEntities {
+	public static final Block GREEN_FIRE = registerGreenFire();
+
+	private static Block registerGreenFire() {
+		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, DraciLektvar.id("green_fire"));
+		return Registry.register(BuiltInRegistries.BLOCK, key, new GreenFireBlock(
+			BlockBehaviour.Properties.of().setId(key).noCollision().noOcclusion().replaceable().lightLevel(state -> 15)));
+	}
 	/** The Fire Dragon. Adults are as big as the Ender Dragon; babies are 1/10 of that (via the SCALE attribute). */
 	public static final EntityType<FireDragon> FIRE_DRAGON = register("fire_dragon",
 		EntityType.Builder.of(FireDragon::new, MobCategory.CREATURE)

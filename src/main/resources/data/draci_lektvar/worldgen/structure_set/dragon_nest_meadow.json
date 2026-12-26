@@ -1,0 +1,15 @@
+{
+    "placement":  {
+                      "frequency":  1,
+                      "separation":  12,
+                      "spacing":  32,
+                      "type":  "minecraft:random_spread",
+                      "salt":  91247023
+                  },
+    "structures":  [
+                       {
+                           "structure":  "draci_lektvar:dragon_nest_meadow",
+                           "weight":  1
+                       }
+                   ]
+}

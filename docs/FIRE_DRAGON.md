@@ -20,7 +20,8 @@ Fire Dragons don't spawn in the world by themselves (yet).
 - It attacks players on sight and flies after them.
 - From further away it spits a **green fireball**. Where the fireball lands, green fire spreads
   over the ground (radius 3 → 6 blocks, lasting 15 seconds). Standing in it costs
-  **3.5 health every second**.
+  **3.5 health every half second**. Green fire burns wooden blocks beneath it after about five seconds,
+  without dropping the wood, when the world's fire-spread rule allows it.
 - It never takes fall damage and fire doesn't hurt it.
 
 ## Raising a baby
@@ -37,8 +38,9 @@ Fire Dragons don't spawn in the world by themselves (yet).
    - it starts spitting green fireballs;
    - you can right-click it with a **saddle**.
 6. Once it has a saddle, right-click it with an empty hand to **ride** it:
-   - look where you want to fly, and press **W** to go forward;
+   - look where you want to fly, and press **W** to go forward at up to **75 blocks per second**;
    - press **Space** to fly up;
+   - press **H** to shoot a fireball in the direction you are looking (once per second);
    - get off with **Shift**.
 
 If a saddled dragon dies, it drops its saddle.
@@ -47,7 +49,6 @@ If a saddled dragon dies, it drops its saddle.
 
 - The fireball looks like a fire charge, with a green trail.
 - The dragon is always flying or hovering. It only lands when told to sit.
-- The saddle isn't drawn on the model.
 - Dragons can't be bred.
 
 ## Where the code lives
@@ -67,4 +68,4 @@ If a saddled dragon dies, it drops its saddle.
 
 The numbers are easy to change. They sit at the top of `FireDragon.java`
 (`MAX_HEALTH`, `BITE_DAMAGE`, `GROWTH_PER_MEAT`, `RIDE_GROWTH`, `FIRE_GROWTH`) and in
-`GreenFireCloud.java` (`DAMAGE_PER_SECOND`).
+`GreenFireCloud.java` (`DAMAGE_PER_HALF_SECOND`).

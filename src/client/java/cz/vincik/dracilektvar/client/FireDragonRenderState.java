@@ -6,4 +6,5 @@ import net.minecraft.client.renderer.entity.state.EnderDragonRenderState;
 public class FireDragonRenderState extends EnderDragonRenderState {
 	public float dragonScale = 1.0F;
 	public boolean saddled;
+	public boolean hideForRider;
 }

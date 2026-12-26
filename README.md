@@ -32,7 +32,7 @@ Change some code, close the game, and run the command again to see the change.
 .\gradlew.bat build
 ```
 
-The finished mod is `build/libs/draci_lektvar-0.1.0.jar`.
+The finished mod is `build/libs/draci_lektvar-0.2.0.jar`.
 To play it in the normal game, install Fabric for Minecraft 26.4.1, then put that jar
 and the Fabric API jar into the `mods` folder.
 

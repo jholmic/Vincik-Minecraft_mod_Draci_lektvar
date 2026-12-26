@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:block/fire_0",
+      "sprite": "draci_lektvar:green_fire_block"
+    }
+  ]
+}

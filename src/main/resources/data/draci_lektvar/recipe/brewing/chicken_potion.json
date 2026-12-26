@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:brewing",
+  "input": {"item": "minecraft:potion", "potion_contents": {"potions": "minecraft:water"}},
+  "reagent": {"item": "minecraft:feather"},
+  "output": {"id": "draci_lektvar:chicken_potion"}
+}

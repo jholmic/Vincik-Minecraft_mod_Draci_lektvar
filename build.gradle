@@ -13,6 +13,12 @@ repositories {
 
 loom {
 	splitEnvironmentSourceSets()
+	runs {
+		client {
+			programArg '--username'
+			programArg 'Vincik'
+		}
+	}
 
 	mods {
 		"draci_lektvar" {
