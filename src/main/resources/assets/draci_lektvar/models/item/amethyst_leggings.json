@@ -1,0 +1,6 @@
+﻿{
+    "textures":  {
+                     "layer0":  "draci_lektvar:item/amethyst_leggings"
+                 },
+    "parent":  "minecraft:item/generated"
+}

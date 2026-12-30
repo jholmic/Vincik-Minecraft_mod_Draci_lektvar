@@ -1,0 +1,13 @@
+﻿{
+    "key":  {
+                "I":  "draci_lektvar:amethyst_ingot"
+            },
+    "pattern":  [
+                    "III",
+                    "I I"
+                ],
+    "result":  {
+                   "id":  "draci_lektvar:amethyst_helmet"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

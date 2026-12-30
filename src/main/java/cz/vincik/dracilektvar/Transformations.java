@@ -17,6 +17,7 @@ public final class Transformations {
 		user.removeEffect(ParrotTransformation.EFFECT);
 		user.removeEffect(PandaTransformation.EFFECT);
 		user.removeEffect(DolphinTransformation.EFFECT);
+		user.removeEffect(WhiteSealTransformation.EFFECT);
 		if (chicken) user.removeEffect(MobEffects.SLOW_FALLING);
 		if (warden) user.removeEffect(MobEffects.SLOWNESS);
 	}

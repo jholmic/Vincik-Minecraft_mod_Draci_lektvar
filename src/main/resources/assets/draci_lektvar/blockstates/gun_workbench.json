@@ -1,0 +1,7 @@
+﻿{
+    "variants":  {
+                     "":  {
+                              "model":  "draci_lektvar:block/gun_workbench"
+                          }
+                 }
+}

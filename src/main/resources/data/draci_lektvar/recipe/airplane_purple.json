@@ -1,0 +1,15 @@
+﻿{
+    "key":  {
+                "D":  "minecraft:diamond_block",
+                "C":  "minecraft:purple_concrete"
+            },
+    "pattern":  [
+                    " C ",
+                    "CCC",
+                    " D "
+                ],
+    "result":  {
+                   "id":  "draci_lektvar:airplane_purple"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

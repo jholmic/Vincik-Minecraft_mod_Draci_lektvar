@@ -1,0 +1,44 @@
+name: Sestavit a vydat Draci svet
+
+on:
+  push:
+    tags:
+      - 'draci-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Sestavit a overit mod
+        run: bash ./gradlew build --no-daemon
+      - name: Pripravit instalacni soubory
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(sed -n 's/^version=//p' gradle.properties | tr -d '\r')"
+          mc="$(sed -n 's/^minecraft_version=//p' gradle.properties | tr -d '\r')"
+          loader="$(sed -n 's/^loader_version=//p' gradle.properties | tr -d '\r')"
+          api="$(sed -n 's/^fabric_api_version=//p' gradle.properties | tr -d '\r')"
+          test -n "$version" && test -n "$mc" && test -n "$loader" && test -n "$api"
+          mkdir -p release-assets
+          cp "build/libs/draci_lektvar-${version}.jar" release-assets/draci_lektvar.jar
+          export MC_VERSION="$mc" LOADER_VERSION="$loader" API_VERSION="$api"
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib
+          jar = pathlib.Path('release-assets/draci_lektvar.jar')
+          info = {'minecraft': os.environ['MC_VERSION'], 'fabric_loader': os.environ['LOADER_VERSION'],
+                  'fabric_api': os.environ['API_VERSION'], 'jar_sha256': hashlib.sha256(jar.read_bytes()).hexdigest()}
+          pathlib.Path('release-assets/draci-release.json').write_text(json.dumps(info, indent=2) + '\n', encoding='utf-8')
+          PY
+      - name: Zverejnit verzi
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" release-assets/draci_lektvar.jar release-assets/draci-release.json --verify-tag --latest --generate-notes

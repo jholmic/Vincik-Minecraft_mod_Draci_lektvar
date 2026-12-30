@@ -38,6 +38,11 @@ public class DraciLektvar implements ModInitializer {
 		// Proceed with mild caution.
 
 		ModEntities.init();
+		GrownTreeLogs.init();
+		TreeFelling.register();
+		cz.vincik.dracilektvar.block.Fountain.init();
+		cz.vincik.dracilektvar.block.GunWorkbench.init();
+		cz.vincik.dracilektvar.menu.GunWorkbenchMenu.init();
 		cz.vincik.dracilektvar.item.FireEyeSearch.register();
 		ChickenTransformation.EFFECT.value();
 		SpiderTransformation.EFFECT.value();
@@ -47,6 +52,8 @@ public class DraciLektvar implements ModInitializer {
 		ParrotTransformation.EFFECT.value();
 		PandaTransformation.EFFECT.value();
 		DolphinTransformation.EFFECT.value();
+		WhiteSealTransformation.register();
+		WhiteArmorLight.register();
 		net.fabricmc.fabric.api.event.player.UseItemCallback.EVENT.register((player, level, hand) -> {
 			var stack = player.getItemInHand(hand);
 			if (!player.hasEffect(PandaTransformation.EFFECT) || !stack.is(net.minecraft.world.item.Items.BAMBOO) || !player.canEat(false)) return net.minecraft.world.InteractionResult.PASS;
@@ -59,6 +66,32 @@ public class DraciLektvar implements ModInitializer {
 		});
 		WitherTransformation.EFFECT.value(); WardenTransformation.EFFECT.value();
 		ModItems.init();
+		PayloadTypeRegistry.serverboundPlay().register(AttachSniperScope.TYPE, AttachSniperScope.CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(AttachSniperScope.TYPE, (payload, context) -> {
+			var player = context.player();
+			var rifle = player.getMainHandItem();
+			var scope = player.getOffhandItem();
+			if (!player.isAlive() || player.isSpectator()) return;
+			if (rifle.is(ModItems.SNIPER_RIFLE) && scope.is(ModItems.SNIPER_SCOPE)) {
+				player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, rifle.transmuteCopy(ModItems.SCOPED_SNIPER_RIFLE));
+				scope.shrink(1);
+			} else if (rifle.is(ModItems.SCOPED_SNIPER_RIFLE) && scope.isEmpty()) {
+				player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, rifle.transmuteCopy(ModItems.SNIPER_RIFLE));
+				player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, new net.minecraft.world.item.ItemStack(ModItems.SNIPER_SCOPE));
+			} else if (rifle.is(ModItems.GLOCK) && scope.is(ModItems.SNIPER_SCOPE)) {
+				player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, rifle.transmuteCopy(ModItems.SCOPED_GLOCK));
+				scope.shrink(1);
+			} else if (rifle.is(ModItems.SCOPED_GLOCK) && scope.isEmpty()) {
+				player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, rifle.transmuteCopy(ModItems.GLOCK));
+				player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, new net.minecraft.world.item.ItemStack(ModItems.SNIPER_SCOPE));
+			} else if (rifle.is(ModItems.AK) && scope.is(ModItems.SNIPER_SCOPE)) {
+				player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, rifle.transmuteCopy(ModItems.SCOPED_AK));
+				scope.shrink(1);
+			} else if (rifle.is(ModItems.SCOPED_AK) && scope.isEmpty()) {
+				player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, rifle.transmuteCopy(ModItems.AK));
+				player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, new net.minecraft.world.item.ItemStack(ModItems.SNIPER_SCOPE));
+			}
+		});
 		PayloadTypeRegistry.serverboundPlay().register(ShootDragonFire.TYPE, ShootDragonFire.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(StartTransformationFlight.TYPE, StartTransformationFlight.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(StartTransformationFlight.TYPE, (payload, context) -> {

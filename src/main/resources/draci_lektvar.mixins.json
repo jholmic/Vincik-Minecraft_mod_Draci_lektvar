@@ -3,10 +3,17 @@
     "package":  "cz.vincik.dracilektvar.mixin",
     "compatibilityLevel":  "JAVA_25",
     "mixins":  [
+                   "StrongTntMixin",
+                   "TreeGrowerMixin",
+                   "TreeFeatureMixin",
+                   "GrownLogChunkMixin",
+                   "SaplingRandomTickMixin",
                    "ChickenDimensionsMixin",
                    "ChickenAvatarSizeMixin",
                    "WitherSkullMixin",
-                   "FireEyeSurvivalMixin"
+                   "FireEyeSurvivalMixin",
+                   "SpawnPlacementsAccessor",
+                   "WhiteSealSwimmingMixin"
                ],
     "client":  [
                    "ChickenPlayerRendererMixin",
@@ -15,7 +22,12 @@
                    "DragonCameraMixin",
                    "WitherAttackMixin",
                    "WardenAttackMixin",
-                   "TransformationFlightMixin"
+                   "TransformationFlightMixin",
+                   "WhiteArmorRenderMixin",
+                   "SniperZoomMixin",
+                   "ScopeOverlayMixin",
+                   "GunArmPoseMixin",
+                   "GunFirstPersonHandsMixin"
                ],
     "injectors":  {
                       "defaultRequire":  1

@@ -1,0 +1,15 @@
+﻿{
+    "key":  {
+                "S":  "minecraft:stick",
+                "I":  "draci_lektvar:amethyst_ingot"
+            },
+    "pattern":  [
+                    "III",
+                    " S ",
+                    " S "
+                ],
+    "result":  {
+                   "id":  "draci_lektvar:amethyst_pickaxe"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

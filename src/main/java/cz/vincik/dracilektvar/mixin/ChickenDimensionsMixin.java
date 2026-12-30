@@ -73,6 +73,7 @@ public abstract class ChickenDimensionsMixin {
 	@Inject(method = "removeEffectNoUpdate", at = @At("RETURN"))
 	private void draci_lektvar$refreshRemovedEffect(Holder<MobEffect> effect, CallbackInfoReturnable<MobEffectInstance> cir) {
 		LivingEntity self = (LivingEntity) (Object) this;
+		if (self instanceof Player && cir.getReturnValue() != null && effect.equals(cz.vincik.dracilektvar.WhiteSealTransformation.EFFECT)) self.refreshDimensions();
 		if (self instanceof Player && cir.getReturnValue() != null && effect.equals(cz.vincik.dracilektvar.DolphinTransformation.EFFECT)) self.refreshDimensions();
 		if (self instanceof Player && cir.getReturnValue() != null && effect.equals(cz.vincik.dracilektvar.PandaTransformation.EFFECT)) self.refreshDimensions();
 		if (self instanceof Player && cir.getReturnValue() != null && effect.equals(ParrotTransformation.EFFECT)) self.refreshDimensions();
@@ -81,6 +82,7 @@ public abstract class ChickenDimensionsMixin {
 	@Inject(method = "onEffectAdded", at = @At("TAIL"))
 	private void draci_lektvar$onChickenAdded(MobEffectInstance effect, Entity source, CallbackInfo ci) {
 		LivingEntity self = (LivingEntity) (Object) this;
+		if (self instanceof Player && effect.getEffect().equals(cz.vincik.dracilektvar.WhiteSealTransformation.EFFECT)) self.refreshDimensions();
 		if (self instanceof Player && effect.getEffect().equals(cz.vincik.dracilektvar.DolphinTransformation.EFFECT)) self.refreshDimensions();
 		if (self instanceof Player && effect.getEffect().equals(cz.vincik.dracilektvar.PandaTransformation.EFFECT)) self.refreshDimensions();
 		if (self instanceof Player && effect.getEffect().equals(ParrotTransformation.EFFECT)) self.refreshDimensions();
@@ -97,6 +99,7 @@ public abstract class ChickenDimensionsMixin {
 	@Inject(method = "onEffectsRemoved", at = @At("TAIL"))
 	private void draci_lektvar$onChickenRemoved(Collection<MobEffectInstance> effects, CallbackInfo ci) {
 		LivingEntity self = (LivingEntity) (Object) this;
+		if (self instanceof Player && effects.stream().anyMatch(effect -> effect.getEffect().equals(cz.vincik.dracilektvar.WhiteSealTransformation.EFFECT))) self.refreshDimensions();
 		if (self instanceof Player && effects.stream().anyMatch(effect -> effect.getEffect().equals(cz.vincik.dracilektvar.DolphinTransformation.EFFECT))) {
 			self.refreshDimensions();
 			draci_lektvar$dryTicks = 0;

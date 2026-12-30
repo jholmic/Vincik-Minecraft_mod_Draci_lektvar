@@ -1,0 +1,15 @@
+﻿{
+    "key":  {
+                "D":  "minecraft:diamond_block",
+                "C":  "minecraft:white_concrete"
+            },
+    "pattern":  [
+                    " C ",
+                    "CCC",
+                    " D "
+                ],
+    "result":  {
+                   "id":  "draci_lektvar:airplane_white"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

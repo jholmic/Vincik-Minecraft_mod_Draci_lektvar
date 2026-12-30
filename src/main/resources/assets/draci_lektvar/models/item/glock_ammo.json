@@ -1,0 +1,6 @@
+﻿{
+    "textures":  {
+                     "layer0":  "draci_lektvar:item/glock_ammo"
+                 },
+    "parent":  "minecraft:item/generated"
+}

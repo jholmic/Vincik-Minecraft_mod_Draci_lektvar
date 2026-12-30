@@ -1,0 +1,8 @@
+﻿{
+    "textures":  {
+                     "bottom":  "draci_lektvar:block/gun_workbench_side",
+                     "top":  "draci_lektvar:block/gun_workbench_top",
+                     "side":  "draci_lektvar:block/gun_workbench_side"
+                 },
+    "parent":  "minecraft:block/cube_bottom_top"
+}

@@ -1,0 +1,15 @@
+{
+    "key":  {
+                "W":  "#minecraft:wool",
+                "S":  "minecraft:string"
+            },
+    "pattern":  [
+                    "SSS",
+                    "SWS",
+                    "SSS"
+                ],
+    "result":  {
+                   "id":  "draci_lektvar:white_ingot"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

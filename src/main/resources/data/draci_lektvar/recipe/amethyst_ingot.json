@@ -1,0 +1,16 @@
+﻿{
+    "key":  {
+                "O":  "minecraft:obsidian",
+                "A":  "minecraft:amethyst_shard"
+            },
+    "pattern":  [
+                    "OAO",
+                    "AOA",
+                    "OAO"
+                ],
+    "result":  {
+                   "id":  "draci_lektvar:amethyst_ingot",
+                   "count":  4
+               },
+    "type":  "minecraft:crafting_shaped"
+}

@@ -1,0 +1,16 @@
+﻿{
+    "key":  {
+                "G":  "minecraft:glass",
+                "I":  "minecraft:iron_ingot"
+            },
+    "pattern":  [
+                    "III",
+                    "GGG",
+                    "III"
+                ],
+    "result":  {
+                   "id":  "draci_lektvar:sniper_scope",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shaped"
+}

@@ -1,0 +1,6 @@
+﻿{
+    "textures":  {
+                     "layer0":  "draci_lektvar:item/airplane_light_blue"
+                 },
+    "parent":  "minecraft:item/generated"
+}

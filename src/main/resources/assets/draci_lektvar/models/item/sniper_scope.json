@@ -1,0 +1,6 @@
+﻿{
+    "textures":  {
+                     "layer0":  "draci_lektvar:item/sniper_scope"
+                 },
+    "parent":  "minecraft:item/generated"
+}

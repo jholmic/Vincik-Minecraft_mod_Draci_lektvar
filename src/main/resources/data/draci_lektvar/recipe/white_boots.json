@@ -1,0 +1,13 @@
+{
+    "key":  {
+                "I":  "draci_lektvar:white_ingot"
+            },
+    "pattern":  [
+                    "I I",
+                    "I I"
+                ],
+    "result":  {
+                   "id":  "draci_lektvar:white_boots"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

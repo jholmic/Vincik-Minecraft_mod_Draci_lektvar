@@ -29,6 +29,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LivingEntityRenderer.class)
 public abstract class ChickenPlayerRendererMixin {
+	@Unique private static net.minecraft.client.model.Model<cz.vincik.dracilektvar.client.SealRenderer.State> draci_lektvar$whiteSeal;
 	@Unique private static net.minecraft.client.model.animal.dolphin.DolphinModel draci_lektvar$dolphin;
 	@Unique private static net.minecraft.client.model.animal.panda.PandaModel draci_lektvar$panda;
 	@Unique private static net.minecraft.client.model.animal.parrot.ParrotModel draci_lektvar$parrot;
@@ -51,10 +52,18 @@ public abstract class ChickenPlayerRendererMixin {
 		boolean dragonForm = player.hasEffect(cz.vincik.dracilektvar.DragonTransformation.EFFECT);
 		boolean parrotForm = player.hasEffect(cz.vincik.dracilektvar.ParrotTransformation.EFFECT);
 		boolean pandaForm = player.hasEffect(cz.vincik.dracilektvar.PandaTransformation.EFFECT);
+		boolean whiteSealForm = player.hasEffect(cz.vincik.dracilektvar.WhiteSealTransformation.EFFECT);
 		boolean dolphinForm = player.hasEffect(cz.vincik.dracilektvar.DolphinTransformation.EFFECT);
-		if (!dolphinForm && !pandaForm && !parrotForm && !dragonForm && !wardenForm && !witherForm && !spiderForm && !player.hasEffect(ChickenTransformation.EFFECT)) return;
+		if (!whiteSealForm && !dolphinForm && !pandaForm && !parrotForm && !dragonForm && !wardenForm && !witherForm && !spiderForm && !player.hasEffect(ChickenTransformation.EFFECT)) return;
 		ci.cancel();
 		if (state.isInvisibleToPlayer) return;
+        if (whiteSealForm) {
+            if (draci_lektvar$whiteSeal == null) draci_lektvar$whiteSeal = cz.vincik.dracilektvar.client.SealRenderer.createSealModel();
+            var seal = new cz.vincik.dracilektvar.client.SealRenderer.State();
+            pose.pushPose(); pose.rotateDegrees(Axis.YP, 180.0F - state.bodyRot); pose.scale(-0.747F, -1.458F, 0.9F);
+            collector.submitModel(draci_lektvar$whiteSeal, seal, pose, Identifier.fromNamespaceAndPath("draci_lektvar", "textures/entity/white_seal.png"), state.lightCoords, OverlayTexture.pack(0.0F, state.hasRedOverlay), state.outlineColor);
+            pose.popPose(); return;
+        }
 		if (dolphinForm) {
 			if (draci_lektvar$dolphin == null) draci_lektvar$dolphin = new net.minecraft.client.model.animal.dolphin.DolphinModel(net.minecraft.client.model.animal.dolphin.DolphinModel.createBodyLayer().bakeRoot());
 			var dolphin = new net.minecraft.client.renderer.entity.state.DolphinRenderState();

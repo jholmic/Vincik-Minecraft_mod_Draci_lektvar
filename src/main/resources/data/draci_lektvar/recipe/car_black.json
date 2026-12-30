@@ -1,0 +1,17 @@
+{
+    "key":  {
+                "D":  "minecraft:diamond_block",
+                "G":  "minecraft:glass",
+                "C":  "minecraft:black_concrete",
+                "B":  "minecraft:coal_block"
+            },
+    "pattern":  [
+                    " DC",
+                    "CGC",
+                    "B B"
+                ],
+    "result":  {
+                   "id":  "draci_lektvar:car_black"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

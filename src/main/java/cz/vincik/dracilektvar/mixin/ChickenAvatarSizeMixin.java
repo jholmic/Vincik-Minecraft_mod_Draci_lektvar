@@ -18,6 +18,9 @@ public abstract class ChickenAvatarSizeMixin {
 	@Inject(method = "getDefaultDimensions", at = @At("HEAD"), cancellable = true)
 	private void draci_lektvar$chickenSize(Pose pose, CallbackInfoReturnable<EntityDimensions> cir) {
 		Avatar self = (Avatar) (Object) this;
+		if (self instanceof Player && self.tickCount > 0 && self.hasEffect(cz.vincik.dracilektvar.WhiteSealTransformation.EFFECT)) {
+			cir.setReturnValue(EntityDimensions.scalable(0.77F, 0.88F).withEyeHeight(0.68F)); return;
+		}
 		if (self instanceof Player && self.tickCount > 0 && self.hasEffect(cz.vincik.dracilektvar.DolphinTransformation.EFFECT)) {
 			cir.setReturnValue(EntityDimensions.scalable(0.9F, 0.6F).withEyeHeight(0.45F));
 			return;

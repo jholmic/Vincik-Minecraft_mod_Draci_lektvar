@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["ISI", "SIS", "ISI"],
+  "key": { "I": "minecraft:iron_block", "S": "minecraft:lapis_block" },
+  "result": { "id": "draci_lektvar:helicopter" }
+}
